@@ -31,6 +31,16 @@ Special K&nbsp;&nbsp;<sub>*"Lovingly referred to as the Swiss Army Knife of PC g
 >There is a good chance the project will not compile correctly if you use the Debug build configuration, Special K is designed to produce debuggable Release builds.
 <hr>
 
+### UI Language / 界面语言
+
+This fork includes a Simplified Chinese (简体中文) localization of Special K's
+control panel. The default language is `zh-CN`; switch between English and
+简体中文 from the **Language / 语言** menu in the menu bar. The setting is stored
+as `Language` in the `[ImGui.Global]` section of Special K's shared INI file.
+
+See [resource/localization/README.md](resource/localization/README.md) for the
+translation workflow and how to add more strings or languages.
+
 ### High-Level Overview of Special K Code Injection
 
 Special K's DLLs are capable of injecting their code in one of two ways:

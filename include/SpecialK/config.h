@@ -412,6 +412,7 @@ struct sk_config_t
     bool    show_eula          = false; // Will be flipped on if no AppCache is present
     bool    show_input_apis    = true;
     bool    use_mac_style_menu = false;
+    std::wstring language      = L"zh-CN"; // UI language ("en", "zh-CN", ...)
 
     struct font_s {
       struct font_params_s {

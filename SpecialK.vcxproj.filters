@@ -753,6 +753,9 @@
     <ClInclude Include="include\SpecialK\control_panel.h">
       <Filter>Header Files\Control Panel</Filter>
     </ClInclude>
+    <ClInclude Include="include\SpecialK\localization.h">
+      <Filter>Header Files\Control Panel</Filter>
+    </ClInclude>
     <ClInclude Include="include\SpecialK\control_panel\compatibility.h">
       <Filter>Header Files\Control Panel</Filter>
     </ClInclude>
@@ -3366,6 +3369,9 @@
       <Filter>Source Files\Config</Filter>
     </ClCompile>
     <ClCompile Include="src\config.cpp">
+      <Filter>Source Files\Config</Filter>
+    </ClCompile>
+    <ClCompile Include="src\localization.cpp">
       <Filter>Source Files\Config</Filter>
     </ClCompile>
     <ClCompile Include="src\console.cpp">

@@ -26,6 +26,7 @@
 #endif
 
 #include <SpecialK/nvapi.h>
+#include <SpecialK/localization.h>
 #include <SpecialK/render/d3d11/d3d11_core.h>
 
 #include <SpecialK/storefront/epic.h>
@@ -685,6 +686,7 @@ struct {
   sk::ParameterBool*      mac_style_menu          = nullptr;
   sk::ParameterBool*      show_gsync_status       = nullptr;
   sk::ParameterBool*      show_input_apis         = nullptr;
+  sk::ParameterStringW*   language                = nullptr;
   sk::ParameterBool*      disable_alpha           = nullptr;
   sk::ParameterBool*      antialias_lines         = nullptr;
   sk::ParameterBool*      antialias_contours      = nullptr;
@@ -1835,6 +1837,7 @@ auto DeclKeybind =
     ConfigEntry (imgui.show_input_apis,                  L"Show Input APIs currently in-use",                          osd_ini,         L"ImGui.Global",          L"ShowActiveInputAPIs"),
     ConfigEntry (imgui.center_cursor_on_overlay,         L"Center the mouse cursor when opening SK's overlay",         osd_ini,         L"ImGui.Global",          L"CenterCursorOnOverlayToggle"),
     ConfigEntry (imgui.nav_moves_mouse,                  L"Keyboard/Gamepad selection changes move the mouse cursor",  osd_ini,         L"ImGui.Global",          L"NavigationMovesMouseCursor"),
+    ConfigEntry (imgui.language,                         L"Control Panel Language (en or zh-CN)",                     osd_ini,         L"ImGui.Global",          L"Language"),
 
     ConfigEntry (screenshots.keep_png_copy,              L"Keep a .PNG compressed copy of each screenshot?",           osd_ini,         L"Screenshot.System",     L"KeepLosslessPNG"),
     ConfigEntry (screenshots.play_sound,                 L"Play a Sound when triggering Screenshot Capture",           osd_ini,         L"Screenshot.System",     L"PlaySoundOnCapture"),
@@ -4907,6 +4910,8 @@ auto DeclKeybind =
   imgui.show_input_apis->load            (config.imgui.show_input_apis);
   imgui.center_cursor_on_overlay->load   (config.input.ui.center_cursor);
   imgui.nav_moves_mouse->load            (config.input.ui.nav_moves_mouse);
+  imgui.language->load                   (config.imgui.language);
+  SK::Localization::SetLanguageFromConfig ();
 
   imgui.disable_alpha->load              (config.imgui.render.disable_alpha);
   imgui.antialias_lines->load            (config.imgui.render.antialias_lines);
@@ -7173,6 +7178,7 @@ SK_SaveConfig ( std::wstring name,
   imgui.antialias_contours->store             (config.imgui.render.antialias_contours);
   imgui.center_cursor_on_overlay->store       (config.input.ui.center_cursor);
   imgui.nav_moves_mouse->store                (config.input.ui.nav_moves_mouse);
+  imgui.language->store                       (config.imgui.language);
 
   apis.last_known->store                      (static_cast <int> (config.apis.last_known));
 

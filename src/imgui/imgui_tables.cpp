@@ -193,6 +193,8 @@ Index of this file:
 #ifndef IMGUI_DISABLE
 #include <imgui/imgui_internal.h>
 
+#include <SpecialK/localization.h>
+
 // System includes
 #include <stdint.h>     // intptr_t
 
@@ -1474,6 +1476,8 @@ void ImGui::TableSetupColumn(const char* label, ImGuiTableColumnFlags flags, flo
 
     ImGuiTableColumn* column = &table->Columns[table->DeclColumnsCount];
     table->DeclColumnsCount++;
+
+    label = SK_L10N(label);
 
     // Assert when passing a width or weight if policy is entirely left to default, to avoid storing width into weight and vice-versa.
     // Give a grace to users of ImGuiTableFlags_ScrollX.

@@ -1699,6 +1699,7 @@ if exist "$(TargetDir)$(TargetName).exp" ( del "$(TargetDir)$(TargetName).exp" )
     <ClInclude Include="include\SpecialK\compatibility\game_traits.h" />
     <ClInclude Include="include\SpecialK\com_util.h" />
     <ClInclude Include="include\SpecialK\control_panel.h" />
+    <ClInclude Include="include\SpecialK\localization.h" />
     <ClInclude Include="include\SpecialK\control_panel\compatibility.h" />
     <ClInclude Include="include\SpecialK\control_panel\d3d11.h" />
     <ClInclude Include="include\SpecialK\control_panel\d3d9.h" />
@@ -2286,6 +2287,7 @@ if exist "$(TargetDir)$(TargetName).exp" ( del "$(TargetDir)$(TargetName).exp" )
     <ClCompile Include="src\SpecialK.cpp" />
     <ClCompile Include="src\command.cpp" />
     <ClCompile Include="src\config.cpp" />
+    <ClCompile Include="src\localization.cpp" />
     <ClCompile Include="src\console.cpp" />
     <ClCompile Include="src\core.cpp" />
     <ClCompile Include="src\render\d3d9\d3d9.cpp" />

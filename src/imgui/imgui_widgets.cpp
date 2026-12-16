@@ -42,6 +42,8 @@ Index of this file:
 #ifndef IMGUI_DISABLE
 #include <imgui/imgui_internal.h>
 
+#include <SpecialK/localization.h>
+
 // System includes
 #include <stdint.h>     // intptr_t
 
@@ -255,6 +257,9 @@ void ImGui::TextEx(const char* text, const char* text_end, ImGuiTextFlags flags)
 
 void ImGui::TextUnformatted(const char* text, const char* text_end)
 {
+    if (text_end == NULL)
+        text = SK_L10N(text);
+
     TextEx(text, text_end, ImGuiTextFlags_NoWidthForLargeClippedText);
 }
 
@@ -271,6 +276,8 @@ void ImGui::TextV(const char* fmt, va_list args)
     ImGuiWindow* window = GetCurrentWindow();
     if (window->SkipItems)
         return;
+
+    fmt = SK_L10N(fmt);
 
     const char* text, *text_end;
     ImFormatStringToTempBufferV(&text, &text_end, fmt, args);
@@ -342,6 +349,8 @@ void ImGui::LabelTextV(const char* label, const char* fmt, va_list args)
     if (window->SkipItems)
         return;
 
+    label = SK_L10N(label);
+
     ImGuiContext& g = *GImGui;
     const ImGuiStyle& style = g.Style;
     const float w = CalcItemWidth();
@@ -381,6 +390,8 @@ void ImGui::BulletTextV(const char* fmt, va_list args)
 
     ImGuiContext& g = *GImGui;
     const ImGuiStyle& style = g.Style;
+
+    fmt = SK_L10N(fmt);
 
     const char* text_begin, *text_end;
     ImFormatStringToTempBufferV(&text_begin, &text_end, fmt, args);
@@ -684,6 +695,8 @@ bool ImGui::ButtonEx(const char* label, const ImVec2& size_arg, ImGuiButtonFlags
     ImGuiWindow* window = GetCurrentWindow();
     if (window->SkipItems)
         return false;
+
+    label = SK_L10N(label);
 
     ImGuiContext& g = *GImGui;
     const ImGuiStyle& style = g.Style;
@@ -1102,6 +1115,8 @@ bool ImGui::Checkbox(const char* label, bool* v)
     if (window->SkipItems)
         return false;
 
+    label = SK_L10N(label);
+
     ImGuiContext& g = *GImGui;
     const ImGuiStyle& style = g.Style;
     const ImGuiID id = window->GetID(label);
@@ -1206,6 +1221,8 @@ bool ImGui::RadioButton(const char* label, bool active)
     if (window->SkipItems)
         return false;
 
+    label = SK_L10N(label);
+
     ImGuiContext& g = *GImGui;
     const ImGuiStyle& style = g.Style;
     const ImGuiID id = window->GetID(label);
@@ -1269,6 +1286,8 @@ void ImGui::ProgressBar(float fraction, const ImVec2& size_arg, const char* over
     ImGuiWindow* window = GetCurrentWindow();
     if (window->SkipItems)
         return;
+
+    overlay = SK_L10N(overlay);
 
     ImGuiContext& g = *GImGui;
     const ImGuiStyle& style = g.Style;
@@ -1527,6 +1546,8 @@ void ImGui::SeparatorText(const char* label)
     if (window->SkipItems)
         return;
 
+    label = SK_L10N(label);
+
     // The SeparatorText() vs SeparatorTextEx() distinction is designed to be considerate that we may want:
     // - allow separator-text to be draggable items (would require a stable ID + a noticeable highlight)
     // - this high-level entry point to allow formatting? (which in turns may require ID separate from formatted string)
@@ -1681,6 +1702,9 @@ bool ImGui::BeginCombo(const char* label, const char* preview_value, ImGuiComboF
     g.NextWindowData.ClearFlags(); // We behave like Begin() and need to consume those values
     if (window->SkipItems)
         return false;
+
+    label         = SK_L10N(label);
+    preview_value = SK_L10N(preview_value);
 
     const ImGuiStyle& style = g.Style;
     const ImGuiID id = window->GetID(label);
@@ -2413,6 +2437,8 @@ bool ImGui::DragScalar(const char* label, ImGuiDataType data_type, void* p_data,
     if (window->SkipItems)
         return false;
 
+    label = SK_L10N(label);
+
     ImGuiContext& g = *GImGui;
     const ImGuiStyle& style = g.Style;
     const ImGuiID id = window->GetID(label);
@@ -3005,6 +3031,8 @@ bool ImGui::SliderScalar(const char* label, ImGuiDataType data_type, void* p_dat
     if (window->SkipItems)
         return false;
 
+    label = SK_L10N(label);
+
     ImGuiContext& g = *GImGui;
     const ImGuiStyle& style = g.Style;
     const ImGuiID id = window->GetID(label);
@@ -3466,6 +3494,8 @@ bool ImGui::InputScalar(const char* label, ImGuiDataType data_type, void* p_data
     if (window->SkipItems)
         return false;
 
+    label = SK_L10N(label);
+
     ImGuiContext& g = *GImGui;
     ImGuiStyle& style = g.Style;
 
@@ -3635,17 +3665,21 @@ bool ImGui::InputDouble(const char* label, double* v, double step, double step_f
 bool ImGui::InputText(const char* label, char* buf, size_t buf_size, ImGuiInputTextFlags flags, ImGuiInputTextCallback callback, void* user_data)
 {
     IM_ASSERT(!(flags & ImGuiInputTextFlags_Multiline)); // call InputTextMultiline()
+    label = SK_L10N(label);
     return InputTextEx(label, NULL, buf, (int)buf_size, ImVec2(0, 0), flags, callback, user_data);
 }
 
 bool ImGui::InputTextMultiline(const char* label, char* buf, size_t buf_size, const ImVec2& size, ImGuiInputTextFlags flags, ImGuiInputTextCallback callback, void* user_data)
 {
+    label = SK_L10N(label);
     return InputTextEx(label, NULL, buf, (int)buf_size, size, flags | ImGuiInputTextFlags_Multiline, callback, user_data);
 }
 
 bool ImGui::InputTextWithHint(const char* label, const char* hint, char* buf, size_t buf_size, ImGuiInputTextFlags flags, ImGuiInputTextCallback callback, void* user_data)
 {
     IM_ASSERT(!(flags & ImGuiInputTextFlags_Multiline)); // call InputTextMultiline() or  InputTextEx() manually if you need multi-line + hint.
+    label = SK_L10N(label);
+    hint  = SK_L10N(hint);
     return InputTextEx(label, hint, buf, (int)buf_size, ImVec2(0, 0), flags, callback, user_data);
 }
 
@@ -5140,6 +5174,8 @@ bool ImGui::ColorEdit4(const char* label, float col[4], ImGuiColorEditFlags flag
     if (window->SkipItems)
         return false;
 
+    label = SK_L10N(label);
+
     ImGuiContext& g = *GImGui;
     const ImGuiStyle& style = g.Style;
     const float square_sz = GetFrameHeight();
@@ -6059,6 +6095,8 @@ bool ImGui::TreeNodeEx(const char* label, ImGuiTreeNodeFlags flags)
     if (window->SkipItems)
         return false;
 
+    label = SK_L10N(label);
+
     return TreeNodeBehavior(window->GetID(label), flags, label, NULL);
 }
 
@@ -6086,6 +6124,8 @@ bool ImGui::TreeNodeExV(const char* str_id, ImGuiTreeNodeFlags flags, const char
     if (window->SkipItems)
         return false;
 
+    fmt = SK_L10N(fmt);
+
     const char* label, *label_end;
     ImFormatStringToTempBufferV(&label, &label_end, fmt, args);
     return TreeNodeBehavior(window->GetID(str_id), flags, label, label_end);
@@ -6096,6 +6136,8 @@ bool ImGui::TreeNodeExV(const void* ptr_id, ImGuiTreeNodeFlags flags, const char
     ImGuiWindow* window = GetCurrentWindow();
     if (window->SkipItems)
         return false;
+
+    fmt = SK_L10N(fmt);
 
     const char* label, *label_end;
     ImFormatStringToTempBufferV(&label, &label_end, fmt, args);
@@ -6428,6 +6470,8 @@ bool ImGui::CollapsingHeader(const char* label, ImGuiTreeNodeFlags flags)
     if (window->SkipItems)
         return false;
 
+    label = SK_L10N(label);
+
     return TreeNodeBehavior(window->GetID(label), flags | ImGuiTreeNodeFlags_CollapsingHeader, label);
 }
 
@@ -6443,6 +6487,8 @@ bool ImGui::CollapsingHeader(const char* label, bool* p_visible, ImGuiTreeNodeFl
 
     if (p_visible && !*p_visible)
         return false;
+
+    label = SK_L10N(label);
 
     ImGuiID id = window->GetID(label);
     flags |= ImGuiTreeNodeFlags_CollapsingHeader;
@@ -6483,6 +6529,8 @@ bool ImGui::Selectable(const char* label, bool selected, ImGuiSelectableFlags fl
     ImGuiWindow* window = GetCurrentWindow();
     if (window->SkipItems)
         return false;
+
+    label = SK_L10N(label);
 
     ImGuiContext& g = *GImGui;
     const ImGuiStyle& style = g.Style;
@@ -6852,6 +6900,8 @@ bool ImGui::BeginListBox(const char* label, const ImVec2& size_arg)
     ImGuiWindow* window = GetCurrentWindow();
     if (window->SkipItems)
         return false;
+
+    label = SK_L10N(label);
 
     const ImGuiStyle& style = g.Style;
     const ImGuiID id = GetID(label);
@@ -7308,21 +7358,26 @@ void ImGui::PlotHistogram(const char* label, float (*values_getter)(void* data, 
 
 void ImGui::Value(const char* prefix, bool b)
 {
+    prefix = SK_L10N(prefix);
     Text("%s: %s", prefix, (b ? "true" : "false"));
 }
 
 void ImGui::Value(const char* prefix, int v)
 {
+    prefix = SK_L10N(prefix);
     Text("%s: %d", prefix, v);
 }
 
 void ImGui::Value(const char* prefix, unsigned int v)
 {
+    prefix = SK_L10N(prefix);
     Text("%s: %d", prefix, v);
 }
 
 void ImGui::Value(const char* prefix, float v, const char* float_format)
 {
+    prefix = SK_L10N(prefix);
+
     if (float_format)
     {
         char fmt[64];
@@ -7578,6 +7633,8 @@ bool ImGui::BeginMenuEx(const char* label, const char* icon, bool enabled)
     if (window->SkipItems)
         return false;
 
+    label = SK_L10N(label);
+
     ImGuiContext& g = *GImGui;
     const ImGuiStyle& style = g.Style;
     const ImGuiID id = window->GetID(label);
@@ -7797,6 +7854,8 @@ bool ImGui::MenuItemEx(const char* label, const char* icon, const char* shortcut
     ImGuiWindow* window = GetCurrentWindow();
     if (window->SkipItems)
         return false;
+
+    label = SK_L10N(label);
 
     ImGuiContext& g = *GImGui;
     ImGuiStyle& style = g.Style;
@@ -8668,6 +8727,8 @@ bool    ImGui::BeginTabItem(const char* label, bool* p_open, ImGuiTabItemFlags f
     ImGuiWindow* window = g.CurrentWindow;
     if (window->SkipItems)
         return false;
+
+    label = SK_L10N(label);
 
     ImGuiTabBar* tab_bar = g.CurrentTabBar;
     if (tab_bar == NULL)

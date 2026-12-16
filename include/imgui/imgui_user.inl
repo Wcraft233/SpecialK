@@ -34,6 +34,7 @@ volatile LONG
 #include <imgui/imgui_internal.h>
 
 #include <SpecialK/control_panel.h>
+#include <SpecialK/localization.h>
 
 show_eula_s eula;
 
@@ -139,8 +140,21 @@ SK_ImGui_LoadFonts (void)
     }
 
     LoadFont (config.imgui.font.japanese.file,  config.imgui.font.japanese.size, io.Fonts->GetGlyphRangesJapanese                (), &font_cfg);
+
+    static ImVector <ImWchar> chinese_glyph_ranges;
+
     if (config.apis.last_known != SK_RenderAPI::D3D9)
-      LoadFont (config.imgui.font.chinese.file,   config.imgui.font.chinese.size,  io.Fonts->GetGlyphRangesChineseSimplifiedCommon (), &font_cfg);
+    {
+      // The stock "Chinese Simplified Common" range omits characters that
+      // occur in UI labels (framerate, screen, render, streaming, ...), so
+      // merge every character used by the localization table into the atlas.
+      ImFontGlyphRangesBuilder chinese_glyphs;
+      chinese_glyphs.AddRanges (io.Fonts->GetGlyphRangesChineseSimplifiedCommon ());
+      SK::Localization::AddGlyphs (chinese_glyphs);
+      chinese_glyphs.BuildRanges (&chinese_glyph_ranges);
+
+      LoadFont (config.imgui.font.chinese.file,   config.imgui.font.chinese.size,  chinese_glyph_ranges.Data, &font_cfg);
+    }
     //LoadFont (config.imgui.font.korean.file,    config.imgui.font.korean.size,   io.Fonts->GetGlyphRangesKorean                (), &font_cfg);
     LoadFont (config.imgui.font.cyrillic.file,  config.imgui.font.cyrillic.size, io.Fonts->GetGlyphRangesCyrillic                (), &font_cfg);
 

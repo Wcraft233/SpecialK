@@ -24,6 +24,7 @@
 #include <SpecialK/stdafx.h>
 
 #include <SpecialK/control_panel.h>
+#include <SpecialK/localization.h>
 
 #include <imgui/backends/imgui_d3d11.h>
 #include <imgui/backends/imgui_d3d12.h>
@@ -832,7 +833,8 @@ SK_ImGui_ControlPanelTitle (void)
     title += ")";
   }
 
-  title += "  Control Panel";
+  title += "  ";
+  title += SK_L10N ("Control Panel");
 
   __time64_t now     = 0ULL;
    _time64 (&now);
@@ -3472,6 +3474,32 @@ SK_ImGui_ControlPanel (void)
         }
       }
 
+
+      if (ImGui::BeginMenu ("Language"))
+      {
+        const bool chinese =
+          SK::Localization::IsSimplifiedChinese ();
+
+        if (ImGui::MenuItem ("English", nullptr, ! chinese))
+        {
+          SK::Localization::SetLanguage (
+            SK::Localization::Language::English
+          );
+
+          config.utility.save_async ();
+        }
+
+        if (ImGui::MenuItem ("Simplified Chinese", nullptr, chinese))
+        {
+          SK::Localization::SetLanguage (
+            SK::Localization::Language::SimplifiedChinese
+          );
+
+          config.utility.save_async ();
+        }
+
+        ImGui::EndMenu ();
+      }
 
       if (ImGui::BeginMenu (ICON_FA_SAVE "  File"))
       {
