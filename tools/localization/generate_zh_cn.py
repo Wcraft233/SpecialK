@@ -36,9 +36,12 @@ def cpp_octal(value: str) -> str:
             out.append("\\r")
         elif byte == 0x09:
             out.append("\\t")
-        elif 0x20 <= byte <= 0x7E:
+        elif 0x20 <= byte <= 0x7E and not (0x30 <= byte <= 0x39):
             out.append(chr(byte))
         else:
+            # Digits are escaped too: MSVC warns (C4125, promoted to an error
+            # in this project) when a decimal digit immediately follows an
+            # octal escape sequence.
             out.append(f"\\{byte:03o}")
     out.append('"')
     return "".join(out)
